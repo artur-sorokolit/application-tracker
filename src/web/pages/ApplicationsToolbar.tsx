@@ -40,7 +40,7 @@ export const ApplicationsToolbar = ({
         Quiet for {staleAfterDays}+ days
       </label>
       <label class="button toggle">
-        <input class="visually-hidden" type="checkbox" id="show-thread-ids" />
+        <input class="visually-hidden" type="checkbox" name="threads" id="show-thread-ids" />
         Thread IDs
       </label>
       <button type="reset" class="button quiet clear">
