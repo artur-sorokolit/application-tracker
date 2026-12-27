@@ -5,14 +5,14 @@ import type { Application } from './application';
 
 export type SummaryInput = Pick<Application, 'status' | 'appliedOn' | 'source'>;
 
-export interface SourceSummary {
+interface SourceSummary {
   source: string;
   total: number;
   live: number;
   replied: number;
 }
 
-export interface MonthSummary {
+interface MonthSummary {
   month: string | null;
   total: number;
   byStatus: Record<string, number>;

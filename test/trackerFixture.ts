@@ -20,7 +20,7 @@ export const testOptions = {
     c.req.header(SIGNED_IN_HEADER),
 };
 
-export const app = createTracker(testOptions);
+const app = createTracker(testOptions);
 
 interface FetchHandler {
   fetch: (

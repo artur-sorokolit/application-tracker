@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-export const STATUS_KINDS = ['waiting', 'silent', 'live', 'finished'] as const;
-export const TONES = ['indigo', 'teal', 'violet', 'green', 'red', 'amber', 'grey'] as const;
+const STATUS_KINDS = ['waiting', 'silent', 'live', 'finished'] as const;
+const TONES = ['indigo', 'teal', 'violet', 'green', 'red', 'amber', 'grey'] as const;
 
 const nameSchema = z.string().trim().min(1).max(40);
 
