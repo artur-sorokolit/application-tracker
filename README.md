@@ -15,7 +15,7 @@ It is made for more than one person. If somebody helps you with the search, they
 
 ## What it does
 
-- **One table for everybody.** Click a cell to edit it. Filter by status, source or silence, and share the filtered view as a link.
+- **One table for everybody.** Click a cell to edit it. Filter by status, source or silence, and share the filtered view as a link. Your filters stay until you clear them, even after you close the browser.
 - **A connector for Claude.** Ten tools over MCP: find, add, update, archive, undo, totals, notes. Claude reads your rules and notes before it touches anything.
 - **No duplicates.** A row is matched by its Gmail thread, then by company and role.
 - **History of every change.** Who changed what, in the table or through Claude, with an undo button.
