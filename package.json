@@ -1,0 +1,84 @@
+{
+  "name": "application-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A shared table of job applications that you and your Claude keep together, on your own Cloudflare account",
+  "license": "MIT",
+  "author": "Artur Sorokolit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/artur-sorokolit/application-tracker.git"
+  },
+  "keywords": [
+    "job-search",
+    "job-tracker",
+    "mcp",
+    "claude",
+    "cloudflare-workers",
+    "d1",
+    "hono"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./migrations/*": "./migrations/*"
+  },
+  "files": [
+    "dist",
+    "migrations"
+  ],
+  "scripts": {
+    "dev": "wrangler dev",
+    "demo": "npm run db:local && wrangler d1 execute DB --local --file demo/applications.sql",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:generate": "drizzle-kit generate",
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler deploy",
+    "client": "tsx scripts/bundleClient.ts",
+    "build": "npm run client && tsx scripts/buildLibrary.ts && tsc -p tsconfig.build.json",
+    "typecheck": "npm run client && tsc --noEmit && tsc --noEmit -p test && tsc --noEmit -p scripts && tsc --noEmit -p client",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run client && vitest run",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@eslint/js": "^10.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@types/node": "^24.19.5",
+    "@types/tabulator-tables": "^6.3.7",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "hono": "^5.0.6",
+    "prettier": "^3.10.3",
+    "tabulator-tables": "^6.7.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  }
+}
